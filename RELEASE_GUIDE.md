@@ -5,7 +5,7 @@
 Arangam's Flutter app never embeds your LiveKit API key or secret. Deploy `token-server/` first so you have an HTTPS URL for your builds:
 
 ### Option A: Render (Recommended — Supports Host Moderation APIs)
-1. Push this repository to `https://github.com/sekelan-Arangam/Arangam-Meet`.
+1. Push this repository to `https://github.com/sekelan-Arangam/Arangam-Meet-Meet`.
 2. Go to [render.com](https://render.com) → **New → Blueprint** and connect the repository (`token-server/render.yaml` is detected automatically).
 3. Set these environment variables in Render Dashboard:
    - `LIVEKIT_URL` = `wss://<your-project>.livekit.cloud`
@@ -50,7 +50,7 @@ Convert `upload-keystore.jks` to a single-line Base64 string:
   base64 -w 0 upload-keystore.jks
   ```
 
-Open **GitHub → `sekelan-Arangam/Arangam-Meet` → Settings → Secrets and variables → Actions → New repository secret** and add:
+Open **GitHub → `sekelan-Arangam/Arangam-Meet-Meet` → Settings → Secrets and variables → Actions → New repository secret** and add:
 
 | Secret Name | Value |
 | :--- | :--- |
@@ -83,7 +83,7 @@ Also enable GitHub Pages once: **Settings → Pages → Build and deployment →
 ## 4. How Users Download and Install
 
 ### Android (APK)
-1. Open [Releases](https://github.com/sekelan-Arangam/Arangam-Meet/releases/latest) on your Android phone and tap `arangam-vX.Y.Z-android.apk`.
+1. Open [Releases](https://github.com/sekelan-Arangam/Arangam-Meet-Meet/releases/latest) on your Android phone and tap `arangam-vX.Y.Z-android.apk`.
 2. Open the downloaded file from your notification bar or Files app.
 3. If Android prompts *"For your security, your phone currently isn't allowed to install unknown apps from this source"*, tap **Settings → Allow from this source**, go back, and tap **Install**.
 4. Open **Arangam** and allow Camera & Microphone permissions when prompted.
