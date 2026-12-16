@@ -44,7 +44,7 @@ jobs:
           flutter build web --release \
             --base-href "/Arangam-Meet/" \
             --dart-define="ARANGAM_TOKEN_SERVER_URL=${SERVER_URL}" \
-            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/Arangam-Meet-Meet"
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/Arangam-Meet"
 
       - name: Enable SPA routing on GitHub Pages (/room/abc-defg-hij)
         run: cp app/build/web/index.html app/build/web/404.html

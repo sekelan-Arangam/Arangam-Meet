@@ -10,10 +10,10 @@ Inspired by the warmth and geometry of a traditional Tamil *sabha*, Arangam feat
 
 | Platform | Download / Launch | Notes |
 | :--- | :--- | :--- |
-| **Web (Browser / iPhone Safari)** | [Open Arangam Web](https://sekelan-arangam.github.io/Arangam-Meet-Meet/) | Works directly over HTTPS — no install needed. |
-| **Android (APK)** | [Latest Android APK](https://github.com/sekelan-Arangam/Arangam-Meet-Meet/releases/latest) | Download `arangam-v*-android.apk` and allow *"Install unknown apps"* when prompted. |
-| **Windows (Installer)** | [Latest Windows Setup (.exe)](https://github.com/sekelan-Arangam/Arangam-Meet-Meet/releases/latest) | Unsigned build: if SmartScreen appears, click **More info → Run anyway**. |
-| **Windows (Portable)** | [Latest Windows ZIP](https://github.com/sekelan-Arangam/Arangam-Meet-Meet/releases/latest) | Extract the ZIP and run `arangam.exe` (**More info → Run anyway** on SmartScreen). |
+| **Web (Browser / iPhone Safari)** | [Open Arangam Web](https://sekelan-arangam.github.io/Arangam-Meet/) | Works directly over HTTPS — no install needed. |
+| **Android (APK)** | [Latest Android APK](https://github.com/sekelan-Arangam/Arangam-Meet/releases/latest) | Download `arangam-v*-android.apk` and allow *"Install unknown apps"* when prompted. |
+| **Windows (Installer)** | [Latest Windows Setup (.exe)](https://github.com/sekelan-Arangam/Arangam-Meet/releases/latest) | Unsigned build: if SmartScreen appears, click **More info → Run anyway**. |
+| **Windows (Portable)** | [Latest Windows ZIP](https://github.com/sekelan-Arangam/Arangam-Meet/releases/latest) | Extract the ZIP and run `arangam.exe` (**More info → Run anyway** on SmartScreen). |
 
 For full release, signing, and hosting instructions, see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
 

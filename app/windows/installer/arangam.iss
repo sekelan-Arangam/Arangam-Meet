@@ -11,7 +11,7 @@
 
 #define MyAppName "Arangam"
 #define MyAppPublisher "Arangam"
-#define MyAppURL "https://github.com/sekelan-Arangam/Arangam-Meet-Meet"
+#define MyAppURL "https://github.com/sekelan-Arangam/Arangam-Meet"
 #define MyAppExeName "arangam.exe"
 
 [Setup]
