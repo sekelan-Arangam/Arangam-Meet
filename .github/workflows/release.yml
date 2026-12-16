@@ -65,7 +65,7 @@ jobs:
           SERVER_URL="${TOKEN_SERVER_URL:-http://localhost:3001}"
           flutter build apk --release \
             --dart-define="ARANGAM_TOKEN_SERVER_URL=${SERVER_URL}" \
-            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/arangam"
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/Arangam-Meet"
 
       - name: Rename APK artifact
         run: |
@@ -107,7 +107,7 @@ jobs:
           $serverUrl = if ($env:TOKEN_SERVER_URL) { $env:TOKEN_SERVER_URL } else { "http://localhost:3001" }
           flutter build windows --release `
             --dart-define="ARANGAM_TOKEN_SERVER_URL=$serverUrl" `
-            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/arangam"
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/Arangam-Meet"
 
       - name: Package portable Windows ZIP
         shell: pwsh
