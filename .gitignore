@@ -1,0 +1,76 @@
+# ==============================================================================
+# Secrets, Environment Files & Signing Keystores (NEVER COMMIT)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Android signing keystores & credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+**/key.properties
+android/key.properties
+app/android/key.properties
+app/android/app/*.jks
+app/android/app/*.keystore
+google-services.json
+GoogleService-Info.plist
+
+# ==============================================================================
+# Node.js (token-server)
+# ==============================================================================
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.wrangler/
+
+# ==============================================================================
+# Flutter & Dart
+# ==============================================================================
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+*.log
+coverage/
+
+# Android / Gradle build outputs
+app/android/.gradle/
+app/android/captures/
+app/android/gradlew
+app/android/gradlew.bat
+app/android/local.properties
+**/GeneratedPluginRegistrant.java
+**/GeneratedPluginRegistrant.swift
+
+# Windows / CMake / Inno Setup build outputs
+app/windows/flutter/ephemeral/
+app/windows/installer/Output/
+*.exe
+*.msi
+
+# ==============================================================================
+# IDEs, OS & Archives
+# ==============================================================================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+arangam.zip
+*.zip

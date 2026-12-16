@@ -1,0 +1,11 @@
+name = "arangam-token-worker"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "*"
+
+# Set secrets with:
+#   npx wrangler secret put LIVEKIT_URL
+#   npx wrangler secret put LIVEKIT_API_KEY
+#   npx wrangler secret put LIVEKIT_API_SECRET

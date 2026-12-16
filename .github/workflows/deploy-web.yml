@@ -1,0 +1,62 @@
+name: Deploy Flutter Web to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Build Flutter Web (GitHub Pages base href)
+        working-directory: app
+        env:
+          TOKEN_SERVER_URL: ${{ secrets.ARANGAM_TOKEN_SERVER_URL }}
+        run: |
+          SERVER_URL="${TOKEN_SERVER_URL:-http://localhost:3001}"
+          flutter build web --release \
+            --base-href "/arangam/" \
+            --dart-define="ARANGAM_TOKEN_SERVER_URL=${SERVER_URL}" \
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/arangam"
+
+      - name: Enable SPA routing on GitHub Pages (/room/abc-defg-hij)
+        run: cp app/build/web/index.html app/build/web/404.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Arangam (அரங்கம்) — Video meeting stage powered by LiveKit.">
+  <meta name="theme-color" content="#5A1A26">
+
+  <!-- iOS Safari PWA & WebRTC compatibility -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arangam">
+
+  <title>Arangam — அரங்கம்</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1A0B0F;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Ensure WebRTC video elements play inline on iPhone Safari */
+    video {
+      object-fit: cover;
+      -webkit-playsinline: true;
+    }
+    #loading-curtain {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #5A1A26 0%, #1A0B0F 72%);
+      color: #F6EBD9;
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+    #loading-curtain h1 {
+      font-size: 2rem;
+      letter-spacing: 0.14em;
+      margin: 0 0 8px 0;
+      color: #D4A24C;
+      font-weight: 600;
+    }
+    #loading-curtain p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+  </style>
+
+  <script>
+    // Guarantee playsinline & webkit-playsinline on dynamically inserted <video> tags for iOS Safari.
+    (function () {
+      const enforcePlaysInline = (node) => {
+        if (node && node.tagName === 'VIDEO') {
+          node.setAttribute('playsinline', '');
+          node.setAttribute('webkit-playsinline', '');
+          node.playsInline = true;
+        }
+      };
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of m.addedNodes) {
+            if (node.nodeType === 1) {
+              enforcePlaysInline(node);
+              if (node.querySelectorAll) {
+                node.querySelectorAll('video').forEach(enforcePlaysInline);
+              }
+            }
+          }
+        }
+      });
+      window.addEventListener('DOMContentLoaded', () => {
+        observer.observe(document.body, { childList: true, subtree: true });
+      });
+    })();
+  </script>
+</head>
+<body>
+  <div id="loading-curtain">
+    <h1>ARANGAM</h1>
+    <p>அரங்கம் • Preparing the stage...</p>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      const curtain = document.getElementById('loading-curtain');
+      if (curtain) {
+        curtain.style.opacity = '0';
+        setTimeout(() => curtain.remove(), 380);
+      }
+    });
+  </script>
+</body>
+</html>

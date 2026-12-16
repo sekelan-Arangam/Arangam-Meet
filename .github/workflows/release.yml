@@ -1,0 +1,166 @@
+name: Release Arangam (Android APK & Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Signed Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Decode Android signing keystore & write key.properties
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "ERROR: ANDROID_KEYSTORE_BASE64 secret is missing."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 --decode > app/android/app/upload-keystore.jks
+          cat <<EOF > app/android/key.properties
+          storePassword=${STORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Install Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Build signed release APK
+        working-directory: app
+        env:
+          TOKEN_SERVER_URL: ${{ secrets.ARANGAM_TOKEN_SERVER_URL }}
+        run: |
+          SERVER_URL="${TOKEN_SERVER_URL:-http://localhost:3001}"
+          flutter build apk --release \
+            --dart-define="ARANGAM_TOKEN_SERVER_URL=${SERVER_URL}" \
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/arangam"
+
+      - name: Rename APK artifact
+        run: |
+          TAG="${GITHUB_REF_NAME:-${{ inputs.tag }}}"
+          mkdir -p release-assets
+          cp app/build/app/outputs/flutter-apk/app-release.apk "release-assets/arangam-${TAG}-android.apk"
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets/*.apk
+
+  build-windows:
+    name: Build Windows ZIP & Inno Setup Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Enable Windows desktop & fetch packages
+        working-directory: app
+        run: |
+          flutter config --enable-windows-desktop
+          flutter pub get
+
+      - name: Build Windows release
+        working-directory: app
+        shell: pwsh
+        env:
+          TOKEN_SERVER_URL: ${{ secrets.ARANGAM_TOKEN_SERVER_URL }}
+        run: |
+          $serverUrl = if ($env:TOKEN_SERVER_URL) { $env:TOKEN_SERVER_URL } else { "http://localhost:3001" }
+          flutter build windows --release `
+            --dart-define="ARANGAM_TOKEN_SERVER_URL=$serverUrl" `
+            --dart-define="ARANGAM_WEB_URL=https://sekelan-arangam.github.io/arangam"
+
+      - name: Package portable Windows ZIP
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_NAME -and $env:GITHUB_REF_NAME.StartsWith("v")) { $env:GITHUB_REF_NAME } else { "${{ inputs.tag }}" }
+          New-Item -ItemType Directory -Path release-assets -Force | Out-Null
+          Compress-Archive `
+            -Path "app\build\windows\x64\runner\Release\*" `
+            -DestinationPath "release-assets\arangam-$tag-windows-portable.zip" `
+            -Force
+
+      - name: Build Windows Installer with Inno Setup
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_NAME -and $env:GITHUB_REF_NAME.StartsWith("v")) { $env:GITHUB_REF_NAME } else { "${{ inputs.tag }}" }
+          $version = $tag.TrimStart("v")
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DMyAppVersion=$version" "/DMyOutputTag=$tag" "app\windows\installer\arangam.iss"
+          Copy-Item "app\windows\installer\Output\arangam-$tag-windows-setup.exe" "release-assets\"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-bundles
+          path: release-assets/*
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-android, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: dist
+
+      - name: Download Windows bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-bundles
+          path: dist
+
+      - name: Create GitHub Release and attach assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          name: Arangam ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/*.zip
+            dist/*.exe

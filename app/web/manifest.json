@@ -1,0 +1,11 @@
+{
+  "name": "Arangam — அரங்கம்",
+  "short_name": "Arangam",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1A0B0F",
+  "theme_color": "#5A1A26",
+  "description": "Original cross-platform video meeting stage powered by LiveKit.",
+  "orientation": "any",
+  "prefer_related_applications": false
+}
