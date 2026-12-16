@@ -75,7 +75,7 @@ class _FloatingEmojiBubbleState extends State<_FloatingEmojiBubble>
         final sway = math.sin(t * math.pi * 3) * 18;
         final opacity = t < 0.75 ? 1.0 : (1.0 - (t - 0.75) / 0.25).clamp(0.0, 1.0);
         final left = (widget.reaction.horizontalSlot * widget.maxWidth + sway)
-            .clamp(12.0, math.max(12.0, widget.maxWidth - 96.0));
+            .clamp(12.0, math.max(12.0, widget.maxWidth - 96.0)).toDouble();
 
         return Positioned(
           left: left,
