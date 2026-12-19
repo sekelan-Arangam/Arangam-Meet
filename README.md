@@ -1,6 +1,6 @@
-# Arangam (அரங்கம்) — Video Meeting App
+# Avai — Video Meeting App
 
-**Arangam** (Tamil for *"stage / hall"*) is an original, cross-platform video meeting application built with **Flutter** (Web, Android, Windows — ready for iOS & macOS) and **LiveKit**, paired with a lightweight **Node.js + Express** token server.
+**Avai** (Tamil for *"stage / hall"*) is an original, cross-platform video meeting application built with **Flutter** (Web, Android, Windows — ready for iOS & macOS) and **LiveKit**, paired with a lightweight **Node.js + Express** token server.
 
 Inspired by the warmth and geometry of a traditional Tamil *sabha*, Arangam features a deep maroon (`#5A1A26`), temple gold (`#D4A24C`), and cream (`#F6EBD9`) palette, frosted-glass controls, organic rounded video tiles, glowing active-speaker halos, subtle *kolam*-pattern borders, velvet curtain open/close transitions, and a **Stage + Curved Audience** layout instead of a rigid grid.
 
@@ -41,7 +41,7 @@ For full release, signing, and hosting instructions, see [RELEASE_GUIDE.md](RELE
 ## 1. LiveKit Cloud Free Tier Setup
 
 1. Create a free account at [https://cloud.livekit.io](https://cloud.livekit.io).
-2. Create a new project (e.g., `arangam`).
+2. Create a new project (e.g., `avai`).
 3. Open **Settings → Keys** and click **Add new key**.
 4. Copy `LIVEKIT_URL` (`wss://...`), `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET`.
 
