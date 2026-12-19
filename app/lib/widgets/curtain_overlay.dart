@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../l10n/arangam_strings.dart';
 import '../theme/arangam_theme.dart';
 
 /// Velvet maroon theatre curtains with temple-gold hems that part open when a
